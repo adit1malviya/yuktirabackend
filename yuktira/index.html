@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <title>Yuktira Media</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+ <style>
+
+  * {
+  font-family: 'Lexend', sans-serif;
+}
+
+  :root {
+    --main-bg: #0B1D3A;
+    --text-color: #0b1f25;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    height: 100%;
+    background-color: var(--main-bg);
+    color: var(--text-color);
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+  }
+
+  html {
+    scroll-padding-top: 100px;
+  }
+
+  video {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+}
+
+  /* FIXED NAVBAR */
+  .navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #bfbfbf;
+  padding: 10px 25px;
+  border-radius: 50px;
+  display: flex;
+  gap: 20px;
+  z-index: 1000;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 90vw; /* ✅ Prevents overflow on smaller screens */
+}
+
+
+ .navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: background 0.3s ease;
+  cursor: pointer;
+  white-space: nowrap; /* ✅ Prevents words from breaking in half */
+}
+
+
+  .navbar a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* ARROW */
+  #arrowContainer {
+  position: fixed !important;            /* ✅ Sticks to the viewport, not parent */
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;              /* Ensure it’s visible */
+  cursor: pointer;
+  z-index: 9999 !important;              /* ✅ Above bubbles and other content */
+}
+
+  .arrow {
+    width: 30px;
+    height: 30px;
+    border-left: 5px solid white;
+    border-bottom: 5px solid white;
+    transform: rotate(-45deg);
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0) rotate(-45deg);
+    }
+    50% {
+      transform: translateY(10px) rotate(-45deg);
+    }
+  }
+
+  /* SECTIONS */
+  section {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background-color: var(--main-bg);
+  color: var(--text-color);
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0;
+  scroll-snap-align: start;
+  display: block; /* <— This allows heading to align naturally at top */
+}
+
+
+  #home {
+    padding: 0;
+  }
+  @media (max-width: 768px) {
+  .navbar.hide-on-scroll {
+    display: none;
+  }
+}
+
+  @media (max-width: 600px) {
+    .navbar {
+      gap: 10px;
+      padding: 8px 16px;
+    }
+
+    .navbar a {
+      font-size: 14px;
+      padding: 5px 10px;
+    }
+
+    section {
+      font-size: 1.5rem;
+      padding: 40px 15px;
+    }
+  }
+
+  /* SERVICES */
+  .services-wrapper {
+    padding: 80px 20px 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+ .services-title {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: white;
+
+  /* Black drop shadow */
+  text-shadow:
+    2px 2px 4px black,
+    /* White glow */
+    0 0 8px white,
+    0 0 15px white;
+}
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .service-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px 5px rgba(255, 255, 255, 0.6),
+                0 0 40px rgba(191, 191, 191, 0.8);
+  }
+
+  .service-card h3 {
+    margin-bottom: 15px;
+    color: #3B2003;
+  }
+
+  .service-card p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .service-card button {
+    padding: 10px 20px;
+    background-color: #3B2003;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+
+  .service-card button:hover {
+    background-color: #5a3110;
+  }
+
+  #services {
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  /* PORTFOLIO */
+  #portfolio {
+    padding-top: 100px;
+    padding-bottom: 60px;
+    background-color: var(--main-bg);
+    text-align: center;
+    margin-top: 0;
+  }
+
+  .portfolio-heading {
+  font-size: 2.8rem;
+  color: white;
+
+  margin-bottom: 40px;
+
+  /* Black drop shadow */
+  text-shadow:
+    2px 2px 4px black,
+    /* White glow */
+    0 0 8px white,
+    0 0 15px white;
+}
+
+
+  .portfolio-scroller {
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.scroller-track {
+  display: flex;
+  animation: scroll-left 20s linear infinite;
+}
+
+.scroller-track img {
+  width: 33.333vw;
+  height: auto;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.scroller-track a img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroller-track a:hover img {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.project-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  width: 33.333vw;
+  flex-shrink: 0;
+  margin: 0 10px;
+}
+
+.project-item img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-item:hover img {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.project-desc {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  padding: 0 10px;
+  text-align: center;
+  color: white;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.portfolio-footer-text {
+  max-width: 80%;
+  margin: 50px auto 20px auto;
+  text-align: left;
+  font-size: 1.15rem;
+  font-weight: bold;        /* Bold text */
+  font-family: 'Lexend', sans-serif;
+  font-style: normal;
+  color: white;
+  line-height: 1.8;
+}
+
+.portfolio-footer-text p {
+  margin-bottom: 20px;
+}
+
+.portfolio-footer-text ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.portfolio-footer-text li {
+  margin-bottom: 10px;
+}
+
+/* Main contact section background */
+
+.contact-section {
+  background-color: #0B1D3A;
+  color: white;
+  padding: 100px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5vw;
+  width: 90%;
+  max-width: 1200px;
+  margin: 80px auto 0 auto;  /* 👈 This moves both boxes downward */
+}
+
+.contact-info-box {
+  background-color:  white;
+  padding: 50px;             /* Increased from 40px */
+  border-radius: 15px;
+  width: 500px;              /* Increased from 460px */
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 1.3rem;         /* Slightly increased */
+  line-height: 2.4rem;
+}
+
+.contact-info-box p {
+  margin: 20px 0;
+}
+
+.contact-info-box a {
+  color: black;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-weight: bold;
+}
+
+.contact-info-box a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.contact-form {
+  background-color: white;
+  padding: 50px;             /* Increased from 40px */
+  border-radius: 15px;
+  width: 600px;              /* Increased from 550px */
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  background-color: white;
+  color: #fff;
+}
+
+.contact-form textarea {
+  height: 150px;
+  resize: none;
+}
+
+.contact-form button {
+  background-color: white;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #5c3005;
+}
+
+/* Heading above both boxes */
+.contact-section h2 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 60px;
+  color: white;
+  width: 100%;
+
+  /* Black drop shadow + white glow */
+  text-shadow:
+    2px 2px 4px black,
+    0 0 8px white,
+    0 0 15px white;
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .contact-info-box,
+  .contact-form {
+    width: 90%;
+  }
+
+  .contact-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+  }
+}
+
+.form-box {
+  width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+.form-box form input,
+.form-box form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+  background-color: #333;
+  color: white;
+  font-size: 14px;
+}
+
+.form-box form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #FFD700;
+  color: black;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.form-box form button:hover {
+  background-color: #e6c200;
+}
+
+/* Responsive fixes for mobile and small screens */
+
+@media (max-width: 480px) {
+  video {
+    max-height: 50vh;
+  }
+  .contact-info-box,
+  .contact-form {
+    padding: 20px;
+    font-size: 1rem;
+    width: 100%;
+  }
+  .contact-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  section {
+    font-size: 1.2rem;
+    padding: 20px 10px;
+  }
+}
+
+@media (max-width: 350px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none) {
+  .service-card:hover {
+    transform: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .scroller-track img,
+  .project-item {
+    width: 80vw;
+  }
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    border-radius: 0;
+    justify-content: space-around;
+  }
+  html {
+    scroll-padding-top: 60px;
+  }
+}
+
+#home {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 0; /* stacking context for children */
+}
+
+#home video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover; /* desktop default */
+  z-index: -1; /* sits behind content in #home */
+}
+
+@media (max-width: 768px) {
+  #home video {
+    object-fit: contain;   /* show entire video */
+    width: 100vw;
+    height: auto;
+    max-height: 100vh;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--main-bg);
+  }
+}
+
+
+#arrowContainer,
+#arrowContainer * {
+  position: relative;
+  z-index: 1; /* clickable */
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(6px);
+    border-radius: 999px;
+    max-width: calc(100vw - 16px); /* allow more space */
+    z-index: 9999;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    white-space: nowrap; /* keep all items in one line */
+    flex-wrap: nowrap;   /* prevent wrapping */
+    overflow-x: auto;    /* allow horizontal scroll if too tight */
+  }
+
+  .navbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px; /* slightly smaller */
+    font-size: 14px;   /* slightly smaller */
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+  }
+
+  .navbar a:hover,
+  .navbar a:focus {
+    background-color: #000;
+    color: #fff;
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    outline: none;
+  }
+
+  .navbar a:active {
+    transform: translateY(0) scale(0.995);
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-info-box {
+    width: 80%;
+    margin: 0 auto 20px auto;
+  }
+}
+
+/* Bubble container */
+.bubble-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bubble-container span {
+  position: absolute;
+  bottom: -150px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  animation: rise 8s linear infinite;
+}
+
+/* Random sizes, positions & speeds */
+.bubble-container span:nth-child(1) { width: 100px; height: 100px; left: 5%; animation-duration: 10s; }
+.bubble-container span:nth-child(2) { width: 80px; height: 80px; left: 15%; animation-duration: 8s; animation-delay: 2s; }
+.bubble-container span:nth-child(3) { width: 120px; height: 120px; left: 25%; animation-duration: 9s; animation-delay: 1s; }
+.bubble-container span:nth-child(4) { width: 90px; height: 90px; left: 35%; animation-duration: 11s; animation-delay: 3s; }
+.bubble-container span:nth-child(5) { width: 110px; height: 110px; left: 45%; animation-duration: 8s; animation-delay: 4s; }
+.bubble-container span:nth-child(6) { width: 95px; height: 95px; left: 55%; animation-duration: 9s; animation-delay: 2s; }
+.bubble-container span:nth-child(7) { width: 105px; height: 105px; left: 65%; animation-duration: 7s; animation-delay: 5s; }
+.bubble-container span:nth-child(8) { width: 75px; height: 75px; left: 75%; animation-duration: 8s; animation-delay: 3s; }
+.bubble-container span:nth-child(9) { width: 85px; height: 85px; left: 85%; animation-duration: 10s; animation-delay: 6s; }
+.bubble-container span:nth-child(10) { width: 115px; height: 115px; left: 95%; animation-duration: 9s; animation-delay: 4s; }
+.bubble-container span:nth-child(11) { width: 65px; height: 65px; left: 12%; animation-duration: 8s; animation-delay: 1s; }
+.bubble-container span:nth-child(12) { width: 130px; height: 130px; left: 28%; animation-duration: 10s; animation-delay: 2s; }
+.bubble-container span:nth-child(13) { width: 100px; height: 100px; left: 42%; animation-duration: 7s; animation-delay: 3s; }
+.bubble-container span:nth-child(14) { width: 85px; height: 85px; left: 58%; animation-duration: 9s; animation-delay: 5s; }
+.bubble-container span:nth-child(15) { width: 120px; height: 120px; left: 70%; animation-duration: 8s; animation-delay: 6s; }
+
+/* Animation */
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { opacity: 0.3; }
+  100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+}
+
+.mouse-glow {
+  position: fixed;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.5) 0%, rgba(0, 140, 255, 0.15) 70%, transparent 100%);
+  filter: blur(20px);
+  animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+@media (max-width: 768px) {
+  .form-box {
+    width: 94vw !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+    padding: 18px 10px !important;
+    box-sizing: border-box !important;
+  }
+  .contact-container {
+    width: 100% !important;
+    overflow-x: visible !important;
+  }
+}
+
+/* Prevent horizontal scrolling on mobile */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+/* Make sure no big element spills out horizontally */
+img, video, .scroller-track, 
+.contact-container, .form-box, 
+.contact-info-box {
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Apply Lexend to all main headings */
+h1, h2, h3, h4, h5, h6,
+.services-title,
+.portfolio-heading,
+.contact-section h2 {
+  font-family: 'Lexend', sans-serif !important;
+  font-style: normal;
+}
+
+
+</style>
+</head>
+<body>
+
+  <!-- Bubble Background -->
+<div class="bubble-container">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <a id="homeTab">Home</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- HERO VIDEO SECTION -->
+  <section id="home">
+  <!-- single video element, src will be set by JS -->
+  <video id="introVideo" autoplay muted playsinline preload="none" poster="poster.jpg"></video>
+
+  <!-- CSS ARROW -->
+  <div id="arrowContainer">
+    <div class="arrow"></div>
+  </div>
+  </section>
+
+  <!-- OTHER SECTIONS -->
+  <section id="services">
+  <div class="services-wrapper">
+    <h2 class="services-title">Our Services</h2>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <h3>Social Media Marketing</h3>
+        <p>We craft campaigns that boost your brand’s visibility and drive real engagement across platforms.</p>
+        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });">
+  Get Started
+</button>
+
+      </div>
+
+      <div class="service-card">
+        <h3>Social Media Management</h3>
+        <p>We handle planning, design, captions, and performance to make your social pages active and effective.</p>
+        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });">
+  Get Started
+</button>
+      </div>
+
+      <div class="service-card">
+        <h3>Website Development</h3>
+        <p>We build fast, responsive, and brand-aligned websites that turn visitors into loyal customers.</p>
+       <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });">
+  Get Started
+</button>
+      </div>
+
+      <div class="service-card">
+        <h3>Meta Ads</h3>
+        <p>We run targeted ad campaigns across Meta platforms to maximize visibility and ROI.</p>
+        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });">
+  Get Started
+</button>
+      </div>
+
+      <div class="service-card">
+        <h3>SEO</h3>
+        <p>We optimize your site’s content and keywords to boost discoverability and ranking on search engines.</p>
+       <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });">
+  Get Started
+</button>
+      </div>
+
+      <div class="service-card">
+        <h3>SEM</h3>
+        <p>We create high-converting paid ads that reach your ideal audience and deliver measurable growth.</p>
+        <button onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });">
+  Get Started
+</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+ <section id="portfolio">
+  <h2 class="portfolio-heading">Portfolio</h2>
+  <!-- (rest of your portfolio content will go here) -->
+  <div class="portfolio-scroller">
+  <div class="scroller-track">
+
+    <a href="https://thedeepsoil.com/" target="_blank" class="project-item">
+      <img src="w1.jpg" alt="The Deep Soil" />
+      <p class="project-desc">
+        The Deep Soil is an eco-conscious lifestyle brand offering a curated range of sustainable products with a seamless shopping experience.
+      </p>
+    </a>
+
+    <a href="https://dharmorakshate.com/" target="_blank" class="project-item">
+      <img src="w2.jpg" alt="Dharmorakshate" />
+      <p class="project-desc">
+        Dharmorakshate is a non-profit promoting Indian spiritual and cultural values through education and global community outreach.
+      </p>
+    </a>
+
+    <a href="https://thewhitetigerglobal.com/" target="_blank" class="project-item">
+      <img src="w3.jpg" alt="The White Tiger Global" />
+      <p class="project-desc">
+        The White Tiger Global offers agrochemical products focused on sustainability, innovation, and empowering modern farmers.
+      </p>
+    </a>
+
+    <!-- Duplicates for seamless loop -->
+    <a href="https://thedeepsoil.com/" target="_blank" class="project-item">
+      <img src="w1.jpg" alt="The Deep Soil Duplicate" />
+      <p class="project-desc">The Deep Soil is an eco-conscious lifestyle brand offering a curated range of sustainable products with a seamless shopping experience.</p>
+    </a>
+
+    <a href="https://dharmorakshate.com/" target="_blank" class="project-item">
+      <img src="w2.jpg" alt="Dharmorakshate Duplicate" />
+      <p class="project-desc">Dharmorakshate is a non-profit promoting Indian spiritual and cultural values through education and global community outreach.</p>
+    </a>
+
+    <a href="https://thewhitetigerglobal.com/" target="_blank" class="project-item">
+      <img src="w3.jpg" alt="The White Tiger Global Duplicate" />
+      <p class="project-desc">The White Tiger Global offers agrochemical products focused on sustainability, innovation, and empowering modern farmers.</p>
+    </a>
+
+  </div>
+
+  <div class="portfolio-footer-text">
+  <p>
+    We provide professional website building services that focus on creating visually appealing, user-friendly, and high-performing websites. I ensure your website not only looks great but also delivers an exceptional user experience. Whether you need a business website, portfolio, or e-commerce platform, I design and develop sites that align with your brand and goals.
+  </p>
+  <ul>
+    <li><strong>Custom Website Design:</strong> Tailored designs that reflect your brand identity and speak directly to your audience.</li>
+    <li><strong>Responsive & Mobile-Friendly Development:</strong> Optimized for all devices—ensuring seamless performance on mobile, tablet, and desktop.</li>
+    <li><strong>E-Commerce & Business Websites:</strong> Scalable and conversion-focused solutions for online stores and service-based businesses.</li>
+    <li><strong>Fast & Secure Performance:</strong> Speed-optimized builds with strong security protocols for smooth and safe browsing.</li>
+  </ul>
+</div>
+
+</section>
+
+<section id="contact" class="contact-section">
+  <div>
+    <h2>GET IN TOUCH</h2>
+    <div class="contact-container">
+      <div class="contact-info-box">
+        <p>📞 <a href="tel:7348661195">7348661195</a></p>
+        <p>📧 <a href="mailto:yuktira01@gmail.com">yuktira01@gmail.com</a></p>
+        <p>📷 <a href="https://www.instagram.com/yuktira.media" target="_blank">Instagram</a></p>
+        <p>🔗 <a href="https://www.linkedin.com/in/priyanshu-tiwari-285019360" target="_blank">LinkedIn</a></p>
+      </div>
+
+   <div class="form-box">
+  <form id="contactForm">
+  <h2>Contact Us</h2>
+  <input type="text" name="name" placeholder="Your Name" required><br>
+  <input type="email" name="email" placeholder="Your Email" required><br>
+  <textarea name="message" placeholder="Your Contact Number" required></textarea><br>
+  <button type="submit">Send</button>
+</form>
+
+<script>
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = {
+      name: this.name.value,
+      email: this.email.value,
+      message: this.message.value
+    };
+
+      fetch('https://yuktirabackend.onrender.com/send-email', {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(formData)
+    })
+    .then(response => response.text())
+    .then(data => {
+      alert(data); // Show success message
+    })
+    .catch(error => {
+      console.error("Error:", error);
+      alert("Failed to send message.");
+    });
+  });
+</script>
+
+<!-- Font Awesome for icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <script>
+    const introVideo = document.getElementById('introVideo');
+    const arrow = document.getElementById('arrowContainer');
+    const homeTab = document.getElementById('homeTab');
+
+    introVideo.addEventListener('ended', () => {
+      introVideo.pause();
+      introVideo.currentTime = introVideo.duration;
+      arrow.style.display = 'block';
+    });
+
+    arrow.addEventListener('click', () => {
+      const about = document.querySelector("#about");
+      if (about) {
+        window.scrollTo({
+          top: about.offsetTop,
+          behavior: 'smooth'
+        });
+      }
+    });
+
+   homeTab.addEventListener('click', () => {
+  const homeSection = document.getElementById("home");
+  if (homeSection) {
+    homeSection.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Restart video
+  introVideo.pause();
+  introVideo.currentTime = 0;
+  introVideo.play().catch(() => {
+    console.log('Autoplay blocked');
+  });
+
+  arrow.style.display = 'none';
+});
+
+  </script>
+
+ <script>
+  const navbar = document.querySelector('.navbar');
+
+  function toggleNavbarVisibility() {
+    const scrollY = window.scrollY;
+    const homeSection = document.getElementById('home');
+    const isMobile = window.innerWidth <= 768;
+
+    if (isMobile) {
+      if (scrollY > homeSection.offsetHeight - 100) {
+        navbar.classList.add('hide-on-scroll');
+      } else {
+        navbar.classList.remove('hide-on-scroll');
+      }
+    } else {
+      navbar.classList.remove('hide-on-scroll');
+    }
+  }
+
+  window.addEventListener('scroll', toggleNavbarVisibility);
+  window.addEventListener('resize', toggleNavbarVisibility);
+  window.addEventListener('load', toggleNavbarVisibility);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const video = document.getElementById('introVideo');
+
+    // File paths
+    const desktopVideo = 'ani.mp4';
+    const mobileVideo = 'anii.mp4';
+
+    // Detect mobile screen
+    const isMobile = window.innerWidth <= 768;
+
+    // Pick correct video
+    const videoSrc = isMobile ? mobileVideo : desktopVideo;
+
+    // Create <source> and append
+    const source = document.createElement('source');
+    source.src = videoSrc;
+    source.type = 'video/mp4';
+    video.appendChild(source);
+
+    // Load & play
+    video.load();
+    video.play().catch(err => {
+      console.warn("Autoplay might be blocked:", err);
+    });
+  });
+
+  <!-- Your other HTML content here -->
+
+// Create the glow element
+const glow = document.createElement('div');
+glow.classList.add('mouse-glow');
+document.body.appendChild(glow);
+
+// Move it with the mouse
+document.addEventListener('mousemove', (e) => {
+  glow.style.left = `${e.clientX}px`;
+  glow.style.top = `${e.clientY}px`;
+});
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const arrow = document.getElementById('arrowContainer');
+
+    // Order of sections
+    const sections = ['home', 'services', 'portfolio', 'contact'];
+
+    arrow.addEventListener('click', function () {
+      let current = null;
+
+      // Find which section is in view
+      for (let id of sections) {
+        const el = document.getElementById(id);
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+          current = id;
+          break;
+        }
+      }
+
+      // Find next section in sequence
+      if (current) {
+        const index = sections.indexOf(current);
+        const nextIndex = (index + 1 < sections.length) ? index + 1 : 0; // loop back to home if needed
+        document.getElementById(sections[nextIndex]).scrollIntoView({
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+</script>
+</body>
+</html>
